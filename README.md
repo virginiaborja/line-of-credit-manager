@@ -122,16 +122,17 @@ cordova run android
 
 ## Screenshots
 
-Screenshots live in [`screenshots/`](screenshots/) — the folder is a placeholder
-for now.
+### In the browser
 
-<!--
-![Login](screenshots/login.png)
-![Menu](screenshots/menu.png)
-![Balance graph](screenshots/graph.png)
-![Organizations map](screenshots/map.png)
-![Android app](screenshots/android.png)
--->
+![Account page showing organization details, limit, interest rates and balance](screenshots/desktop-account.png)
+
+![Organizations map and search, with branch pins on an OpenStreetMap layer](screenshots/desktop-map.png)
+
+### On Android, via Cordova
+
+| Installed | Menu | Account |
+| --- | --- | --- |
+| ![The app on the Android home screen](screenshots/android-installed.png) | ![The seven-item menu](screenshots/android-menu.png) | ![Account page on a phone](screenshots/android-account.png) |
 
 ## Known limitations
 

@@ -667,7 +667,7 @@ async function loadOrganizations() {
         L.marker([o.latitude, o.longitude])
           .addTo(map)
           .bindPopup(
-            `<b>${o.bankName}</b><br>${o.orgId}<br>Balance: ${o.balance}`
+            `<b>${o.bankName}</b><br>${o.orgId}<br>Balance: ${Number(o.balance).toFixed(2)}`
           );
       }
     });
@@ -681,7 +681,7 @@ async function loadOrganizations() {
       list.appendChild(
         h("li", {}, [
           h("strong", {}, o.bankName + " "),
-          h("span", {}, `Balance: ${o.balance} • `),
+          h("span", {}, `Balance: ${Number(o.balance).toFixed(2)} • `),
           h("span", {}, `Location: ${o.latitude || "?"}, ${o.longitude || "?"} `),
           h("button", { onClick: () => selectOrg(o.orgId) }, "Open Organization"),
           h("button", { onClick: () => promptLocation(o.orgId) }, "Set Location")
