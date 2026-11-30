@@ -150,4 +150,6 @@ banking app. Worth knowing before you reuse any of it:
 
 ## License
 
+MIT — see [LICENSE](LICENSE).
+
 Coursework project for CSC 4303, Palm Beach Atlantic University (Fall 2025).

@@ -8,8 +8,8 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Virginia Borja",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "bcrypt": "^5.1.1",
