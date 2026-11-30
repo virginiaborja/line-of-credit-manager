@@ -41,8 +41,10 @@ function h(t, a = {}, c = []) {
     else if (k.startsWith("on")) e.addEventListener(k.slice(2).toLowerCase(), v);
     else e.setAttribute(k, v);
   });
+  // Anything that is not already a Node becomes text. Passing a raw number
+  // here used to throw from appendChild and blank the whole view.
   (Array.isArray(c) ? c : [c]).forEach(n =>
-    e.appendChild(typeof n === "string" ? document.createTextNode(n) : n)
+    e.appendChild(n instanceof Node ? n : document.createTextNode(String(n)))
   );
   return e;
 }
@@ -120,6 +122,39 @@ async function apiLogin(orgId, password) {
   return await res.json();
 }
 
+async function apiGetOrg(orgId) {
+  const res = await fetch(`${API_BASE}/org/${orgId}`);
+  if (!res.ok) return null;
+  return await res.json();
+}
+
+// Copy an organization saved on the server into local state. MySQL hands back
+// DECIMAL/BIGINT columns as strings, so every numeric field is coerced here --
+// the views call .toFixed() on them.
+function applyOrg(o) {
+  if (!o || o.error) return false;
+  LOC.bankName = o.bankName ?? LOC.bankName;
+  LOC.openedAt =
+    typeof o.openedAt === "string"
+      ? o.openedAt.slice(0, 10)
+      : o.openedAt
+      ? new Date(o.openedAt).toISOString().slice(0, 10)
+      : LOC.openedAt;
+  LOC.maxNegativeP = Number(o.maxNegativeP);
+  LOC.negRateX = Number(o.negRateX);
+  LOC.posRateY = Number(o.posRateY);
+  LOC.balance = Number(o.balance);
+  LOC.lastTs = Number(o.lastTs);
+  LOC.ledger = (o.ledger || []).map(t => ({
+    ts: Number(t.ts),
+    kind: t.kind,
+    amount: Number(t.amount),
+    note: t.note || "",
+    balance: Number(t.balance)
+  }));
+  return true;
+}
+
 async function apiChangePassword(orgId, currentPassword, newPassword) {
   const res = await fetch(`${API_BASE}/org/${orgId}/password`, {
     method: "POST",
@@ -165,6 +200,7 @@ function renderLogin() {
               if (res && res.ok) {
                 LOC.orgId = org;
                 authed = true;
+                applyOrg(await apiGetOrg(org));
                 location.hash = "#/menu";
               } else {
                 flash(res?.error || "Incorrect organization ID or password.");
@@ -659,8 +695,9 @@ async function loadOrganizations() {
   }
 }
 
-function selectOrg(id) {
+async function selectOrg(id) {
   LOC.orgId = id;
+  applyOrg(await apiGetOrg(id));
   flash(`Loaded organization ${id}`);
   location.hash = "#/menu";
 }

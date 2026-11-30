@@ -17,7 +17,8 @@ Android app.
 - **Daily simple-interest accrual** from the last action to now, posted into the ledger as its own entry
 - **Balance chart** drawn with the HTML Canvas API (no chart library)
 - **Recommendations** — a green / yellow / amber / red signal based on how much of the line is used
-- **Sync to server** — pushes settings and the whole ledger to MySQL
+- **Sync to server** — pushes settings and the whole ledger to MySQL, and
+  logging in loads them back
 - **Organizations map** — Leaflet + OpenStreetMap, with per-organization pins you can set
 
 ## Stack
@@ -144,8 +145,9 @@ banking app. Worth knowing before you reuse any of it:
 - **CORS is wide open** (`cors()` with no options), which is fine for a local
   demo and wrong for a deployed service.
 - **Balances use floating-point math.** Real money should use a decimal type.
-- **Sync is one-way.** The app pushes its ledger to the server but never loads a
-  saved ledger back, so state lives in memory for the session.
+- **Sync replaces, it does not merge.** Pushing records deletes the stored
+  ledger for that organization and re-inserts it, so two clients editing the
+  same organization will overwrite each other.
 - **Interest is simple, not compound,** and accrues in whole days.
 
 ## License
