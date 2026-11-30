@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Cordova generated
+platforms/
+plugins/
+
+# Secrets / local config
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
