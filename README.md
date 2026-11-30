@@ -71,6 +71,11 @@ Windows PowerShell has no `<` input redirection, so use a pipe instead:
 Get-Content server\schema.sql | mysql -u root -p
 ```
 
+`schema.sql` is safe to re-run. If the database already exists from an
+earlier version of this project, note that any rows in `organizations`
+still hold plaintext passwords; those accounts cannot log in once
+passwords are hashed, so create a fresh organization.
+
 ### 2. Configure and start the API
 
 ```bash

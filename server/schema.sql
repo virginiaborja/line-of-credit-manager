@@ -21,6 +21,12 @@ CREATE TABLE IF NOT EXISTS organizations (
   longitude    DOUBLE       NULL
 );
 
+-- Widen the password column if this database was created by an earlier
+-- version of the project. CREATE TABLE IF NOT EXISTS above leaves an
+-- existing table alone, and a bcrypt hash needs all 60 characters --
+-- a narrower column makes every login fail. Safe to re-run.
+ALTER TABLE organizations MODIFY password VARCHAR(255) NOT NULL;
+
 CREATE TABLE IF NOT EXISTS ledger (
   id      INT AUTO_INCREMENT PRIMARY KEY,
   orgId   VARCHAR(32) NOT NULL,
