@@ -65,6 +65,12 @@ Android SDK, Java JDK 8, Gradle, and the Cordova CLI.
 mysql -u root -p < server/schema.sql
 ```
 
+Windows PowerShell has no `<` input redirection, so use a pipe instead:
+
+```powershell
+Get-Content server\schema.sql | mysql -u root -p
+```
+
 ### 2. Configure and start the API
 
 ```bash
