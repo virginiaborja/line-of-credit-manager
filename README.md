@@ -124,15 +124,33 @@ cordova run android
 
 ### In the browser
 
-![Account page showing organization details, limit, interest rates and balance](screenshots/desktop-account.png)
+Account information for a seeded demo organization.
 
-![Organizations map and search, with branch pins on an OpenStreetMap layer](screenshots/desktop-map.png)
+![Account page listing organization ID, bank, date opened, negative limit, both interest rates and the current balance](screenshots/desktop-account.png)
+
+Four months of balance history drawn on a plain HTML canvas.
+
+![Balance chart plotting the running balance from August to November](screenshots/desktop-graph.png)
+
+Credit and debit entry, with accrued interest posted into the ledger as its own row.
+
+![Transaction entry form above a history table interleaving credits, debits and accrued interest rows](screenshots/desktop-history.png)
+
+Utilization is bucketed into a green / yellow / amber / red signal.
+
+![Recommendations page showing a yellow signal for a balance under 50% of the limit](screenshots/desktop-recommendations.png)
+
+Every organization with coordinates is pinned on a Leaflet map.
+
+![Organizations map with five pins across Florida above a list of each organization's balance and coordinates](screenshots/desktop-map.png)
 
 ### On Android, via Cordova
 
 | Installed | Menu | Account |
 | --- | --- | --- |
 | ![The app on the Android home screen](screenshots/android-installed.png) | ![The seven-item menu](screenshots/android-menu.png) | ![Account page on a phone](screenshots/android-account.png) |
+
+All figures shown are fabricated demo data.
 
 ## Known limitations
 
